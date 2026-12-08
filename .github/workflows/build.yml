@@ -1,0 +1,21 @@
+name: Build WatchHello
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build unsigned application
+        run: xcodebuild -project WatchHello.xcodeproj -scheme WatchHello -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/WatchHello.app Payload/
+          test -d Payload/WatchHello.app/Watch
+          ditto -c -k --keepParent Payload WatchHello.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WatchHello-unsigned
+          path: WatchHello.ipa
