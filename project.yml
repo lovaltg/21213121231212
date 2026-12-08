@@ -30,4 +30,4 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.grigo.watchhello.watchkitapp
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.grigo.watchhello
-          INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKApplication: YES
